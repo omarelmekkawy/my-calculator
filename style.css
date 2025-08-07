@@ -200,3 +200,83 @@ body {
         width: 90%;
     }
 }
+
+/* Theme Switcher */
+.theme-switcher {
+    margin: 20px 0;
+}
+
+.theme-switcher button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    margin: 0 10px;
+    transition: all 0.3s ease;
+}
+
+#pro-theme-btn {
+    background-color: #333;
+    color: white;
+}
+
+#kids-theme-btn {
+    background-color: #ff69b4;
+    color: white;
+}
+
+/* Pro Theme */
+body.pro-theme {
+    background: #1a1a1a;
+    color: #f0f0f0;
+}
+
+.pro-theme .info-bar {
+    background: #005f73;
+}
+
+.pro-theme .form, .pro-theme .calc {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.pro-theme .button {
+    background: #0077b6;
+}
+
+.pro-theme .buttons button {
+    background: #0077b6;
+}
+
+/* Kids Theme */
+body.kids-theme {
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    background: #f0c4ff;
+    color: #333;
+}
+
+.kids-theme .info-bar {
+    background: #ff69b4;
+}
+
+.kids-theme .form, .kids-theme .calc {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.kids-theme .namebox {
+    color: #333;
+}
+
+.kids-theme .button {
+    background: #ffb703;
+}
+
+.kids-theme #calc-display {
+    border-color: #ff69b4;
+    color: #333;
+}
+
+.kids-theme .buttons button {
+    background: #ffb703;
+    border-radius: 50%;
+}

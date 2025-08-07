@@ -1,4 +1,18 @@
 // Get elements
+const proThemeBtn = document.getElementById("pro-theme-btn");
+const kidsThemeBtn = document.getElementById("kids-theme-btn");
+const body = document.body;
+
+proThemeBtn.addEventListener("click", () => {
+    body.classList.remove("kids-theme");
+    body.classList.add("pro-theme");
+});
+
+kidsThemeBtn.addEventListener("click", () => {
+    body.classList.remove("pro-theme");
+    body.classList.add("kids-theme");
+});
+
 let display = document.getElementById("calc-display");
 let form = document.querySelector(".form");
 let nameBox = document.querySelector(".namebox");

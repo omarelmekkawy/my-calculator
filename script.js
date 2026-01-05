@@ -1,49 +1,31 @@
-// Get elements
-let display = document.getElementById("calc-display");
-let form = document.querySelector(".form");
-let nameBox = document.querySelector(".namebox");
-let resultBox = document.querySelector(".resultbox");
-let errorMessage = document.createElement("p");
-errorMessage.classList.add("error-message");
-errorMessage.innerText = "⚠️ Please enter your name!";
-form.appendChild(errorMessage); // Add error message below input
+document.addEventListener('DOMContentLoaded', () => {
+    const navLinks = document.querySelectorAll('nav a');
+    const gameContainer = document.getElementById('game-container');
 
-// Function to handle form submission
-form.addEventListener("submit", function (event) {
-    event.preventDefault();
-    
-    let name = nameBox.value.trim();
+    const games = {
+        game1: { title: 'Frozen Bubbles', url: 'https://cdn.htmlgames.com/FrozenBubbles/index.html' },
+        game2: { title: 'Travel Mahjong', url: 'https://cdn.htmlgames.com/TravelMahjong/index.html' },
+        game3: { title: 'Xmas Card Connect', url: 'https://cdn.htmlgames.com/XmasCardConnect/index.html' },
+        game4: { title: '2048 Christmas', url: 'https://cdn.htmlgames.com/2048Christmas/index.html' },
+        game5: { title: 'Unlock The King', url: 'https://cdn.htmlgames.com/UnlockTheKing/index.html' }
+    };
 
-    if (name === "") {
-        errorMessage.style.display = "block"; // Show error
-        return;
-    }
+    navLinks.forEach(link => {
+        const gameId = link.dataset.game;
+        const game = games[gameId];
+        if (game) {
+            link.textContent = game.title;
+        }
 
-    errorMessage.style.display = "none"; // Hide error
-    resultBox.innerText = `🎉 Welcome, ${name}!`;
-    resultBox.style.display = "block";
-    form.style.display = "none"; // Hide form after submission
+        link.addEventListener('click', (event) => {
+            event.preventDefault();
+            const gameUrl = game.url;
+
+            if (gameUrl) {
+                gameContainer.innerHTML = `<iframe src="${gameUrl}" width="100%" height="100%" frameborder="0"></iframe>`;
+            } else {
+                gameContainer.innerHTML = '<p>Game not found!</p>';
+            }
+        });
+    });
 });
-
-// Calculator functions
-function appendNumber(number) {
-    display.value += number;
-}
-
-function appendOperator(operator) {
-    let lastChar = display.value.trim().slice(-1);
-    if (["+", "-", "*", "/"].includes(lastChar)) return;
-    display.value += ` ${operator} `;
-}
-
-function clearDisplay() {
-    display.value = "";
-}
-
-function calculateResult() {
-    try {
-        display.value = eval(display.value);
-    } catch (error) {
-        display.value = "Error";
-    }
-}
